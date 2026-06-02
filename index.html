@@ -17,200 +17,310 @@
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;✨&lt;/text&gt;&lt;/svg&gt;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1A1A1A;
-    --cream:#FAF6F1;
-    --cream-2:#F2EBE0;
-    --blush:#E8C9C0;
-    --rose:#C9837A;
-    --rose-dark:#A8625A;
-    --gold:#C9A961;
-    --gold-bright:#D8BA7A;
-    --muted:#6E6256;
-    --line:#E6DCC8;
+    --ink:#15110D;
+    --ink-2:#2A241D;
+    --paper:#F7F2EB;
+    --paper-2:#EEE6D9;
+    --paper-3:#E4D9C6;
+    --whisper:#EFE3D5;
+    --gold:#B89863;
+    --gold-deep:#8A6F3F;
+    --gold-pale:#E1CFA9;
+    --rule:#D6C6A8;
+    --muted:#7A6F5E;
+    --soft:#9B8E78;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.72;font-size:17px;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.18;color:var(--ink);letter-spacing:-0.005em;}
-  h1{font-size:3rem;}
-  h2{font-size:2.1rem;}
-  h3{font-size:1.25rem;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on, 'ss02' on;}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.08;color:var(--ink);letter-spacing:-0.018em;}
+  h1{font-size:clamp(2.6rem,6.5vw,4.8rem);font-weight:400;letter-spacing:-0.025em;}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;letter-spacing:-0.02em;}
+  h3{font-size:1.32rem;font-weight:500;letter-spacing:-0.01em;}
   p{margin-bottom:1rem;}
   a{text-decoration:none;color:inherit;}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px;}
-  section{padding:78px 0;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .narrow{max-width:840px;margin:0 auto;}
+  section{padding:120px 0;position:relative;}
+  .it{font-style:italic;font-weight:300;}
 
-  .btn{display:inline-block;background:var(--ink);color:var(--cream);font-weight:600;font-size:1.04rem;padding:16px 36px;border-radius:50px;border:none;cursor:pointer;letter-spacing:.01em;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;box-shadow:0 8px 22px rgba(26,26,26,.22);}
-  .btn:hover{background:#000;transform:translateY(-2px);box-shadow:0 12px 28px rgba(26,26,26,.32);}
-  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--ink);box-shadow:0 8px 22px rgba(201,169,97,.32);}
-  .btn-gold:hover{background:linear-gradient(135deg,var(--gold),var(--gold-bright));box-shadow:0 12px 28px rgba(201,169,97,.42);}
-  .btn-sm{padding:11px 22px;font-size:.93rem;}
+  /* nav - masthead */
+  nav{position:sticky;top:0;z-index:60;background:rgba(247,242,235,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .masthead{font-family:'Fraunces',serif;font-weight:500;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);}
+  .masthead .sep{color:var(--gold);margin:0 14px;font-weight:400;}
+  .masthead .it{font-style:italic;color:var(--soft);letter-spacing:.08em;text-transform:none;font-weight:400;}
+  .nav-cta{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;font-size:.78rem;padding:11px 22px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);transition:background .2s ease,color .2s ease;}
+  .nav-cta:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
 
-  nav{position:sticky;top:0;z-index:50;background:rgba(250,246,241,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
-  .wordmark{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;color:var(--ink);font-style:italic;}
-  .wordmark .star{color:var(--gold);font-style:normal;margin-right:4px;}
+  /* buttons */
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;font-size:.84rem;padding:18px 38px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:background .25s ease,color .25s ease,transform .2s ease;}
+  .btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
 
-  .hero{background:linear-gradient(180deg,var(--blush) 0%, var(--cream) 80%);padding:96px 0 88px;text-align:center;border-bottom:1px solid var(--line);}
-  .hero .kicker{font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:700;color:var(--rose-dark);margin-bottom:22px;}
-  .hero h1{max-width:22ch;margin:0 auto;font-size:3.2rem;}
-  .hero h1 .it{font-style:italic;color:var(--rose-dark);}
-  .hero-rule{width:60px;height:3px;background:var(--gold);margin:24px auto 22px;}
-  .hero-sub{font-size:1.2rem;color:var(--muted);max-width:58ch;margin:6px auto 30px;}
-  .trust-line{margin-top:24px;font-size:.95rem;color:var(--ink);font-weight:600;}
+  /* hero - editorial cover */
+  .hero{padding:130px 0 140px;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:50%;right:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--whisper) 0%,var(--paper) 70%);transform:translateY(-50%);opacity:.85;pointer-events:none;z-index:0;}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;position:relative;z-index:1;}
+  .issue-tag{font-family:'Inter',sans-serif;font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:38px;display:flex;align-items:center;gap:18px;}
+  .issue-tag::after{content:"";width:60px;height:1px;background:var(--gold);}
+  .hero h1{max-width:18ch;}
+  .hero h1 .gold{color:var(--gold-deep);font-weight:300;}
+  .hero-sub{font-size:1.22rem;line-height:1.6;color:var(--ink-2);max-width:54ch;margin:38px 0 44px;font-weight:400;}
+  .hero-sub .lift{font-family:'Fraunces',serif;font-style:italic;color:var(--gold-deep);font-weight:400;}
+  .hero-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+  .hero-byline{margin-top:54px;padding-top:30px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;}
+  .byline-name{font-family:'Fraunces',serif;font-size:1.18rem;font-style:italic;color:var(--ink);}
+  .byline-role{font-family:'Inter',sans-serif;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);font-weight:500;}
 
-  .cred{background:var(--ink);color:#ECE5D6;padding:26px 0;}
-  .cred-label{text-align:center;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#C9BDA7;margin-bottom:14px;font-weight:700;}
-  .cred-grid{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:center;}
-  .cred-grid span{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:#ECE5D6;}
-  .cred-grid .dot{color:var(--gold);font-style:normal;}
+  /* credibility strip - editorial */
+  .cred{background:var(--ink);color:var(--paper);padding:54px 0;}
+  .cred-label{text-align:center;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:26px;font-weight:600;}
+  .cred-grid{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;align-items:center;}
+  .cred-grid span{font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--paper);font-weight:400;letter-spacing:0;}
+  .cred-grid .dot{color:var(--gold);font-style:normal;font-family:'Inter',sans-serif;font-size:.6rem;}
 
-  .lead{font-size:1.18rem;color:var(--muted);max-width:62ch;}
-  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px;}
-  .pain{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px 22px;border-radius:6px;font-weight:600;color:var(--ink);}
+  /* pull-quote section between hero & body */
+  .pullquote{background:var(--paper-2);padding:90px 0;text-align:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .pullquote blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.32;color:var(--ink);font-weight:400;max-width:30ch;margin:0 auto;letter-spacing:-0.01em;}
+  .pullquote cite{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);margin-top:34px;font-weight:600;}
 
-  .alt{background:var(--cream-2);}
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px;}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 26px;transition:transform .2s ease, box-shadow .2s ease;}
-  .card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(26,26,26,.1);}
-  .pill-num{font-family:'Fraunces',serif;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;margin-bottom:18px;}
+  /* problem - editorial body */
+  .section-mark{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+  .section-mark::before{content:"";width:42px;height:1px;background:var(--gold);}
+  .section-mark.center{justify-content:center;}
+  .section-mark.center::before{display:none;}
+  .section-mark.center::after{display:none;}
 
-  .vsl-box{max-width:820px;margin:36px auto 0;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,var(--ink),#3D342C);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#E8DDC7;border:1px solid rgba(0,0,0,.06);cursor:pointer;transition:transform .2s ease;}
-  .vsl-box:hover{transform:scale(1.01);}
-  .play{width:78px;height:78px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 8px 24px rgba(201,169,97,.45);}
-  .play::after{content:"";border-left:24px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px;}
-  .vsl-label{font-weight:500;font-size:1.05rem;font-family:'Fraunces',serif;font-style:italic;}
+  .pain-list{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:60px;border-top:1px solid var(--rule);}
+  .pain{padding:32px 26px 32px 0;border-bottom:1px solid var(--rule);display:flex;gap:20px;align-items:flex-start;}
+  .pain:nth-child(odd){padding-right:32px;border-right:1px solid var(--rule);}
+  .pain:nth-child(even){padding-left:32px;}
+  .pain-num{font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;color:var(--gold-deep);min-width:36px;line-height:1;padding-top:4px;font-weight:400;}
+  .pain-text{font-family:'Fraunces',serif;font-size:1.08rem;line-height:1.5;color:var(--ink);font-weight:400;}
 
-  .stack{max-width:760px;margin:38px auto 0;}
-  .stack-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:14px;}
-  .check{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:700;margin-top:2px;}
-  .stack-item h3{font-size:1.08rem;margin-bottom:4px;}
-  .stack-item p{margin:0;color:var(--muted);font-size:.97rem;}
+  /* method - editorial spreads */
+  .spread{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;padding:80px 0;border-bottom:1px solid var(--rule);}
+  .spread:first-of-type{padding-top:40px;}
+  .spread:last-of-type{border-bottom:none;padding-bottom:40px;}
+  .spread-num{font-family:'Fraunces',serif;font-size:clamp(3.4rem,6vw,5.2rem);font-weight:300;color:var(--gold-deep);line-height:.9;letter-spacing:-0.04em;}
+  .spread-num .slash{color:var(--rule);margin:0 .12em;}
+  .spread-num .small{font-size:.34em;color:var(--soft);font-style:italic;vertical-align:super;letter-spacing:.04em;}
+  .spread-body h3{font-size:1.7rem;margin-bottom:18px;color:var(--ink);font-weight:500;}
+  .spread-body p{color:var(--ink-2);font-size:1.08rem;line-height:1.7;}
+  .spread-tag{display:inline-block;font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px;}
 
-  .cta-card{max-width:560px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:42px 32px;text-align:center;box-shadow:0 20px 50px rgba(201,131,122,.14);}
-  .cta-card .tag{display:inline-block;background:var(--ink);color:var(--gold-bright);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:18px;}
-  .cta-headline{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--ink);line-height:1.18;margin-bottom:10px;}
-  .cta-alt{color:var(--muted);font-size:1rem;margin:8px 0 22px;}
-  .cta-card .btn{width:100%;}
-  .guarantee{font-size:.88rem;color:var(--muted);margin-top:16px;}
+  /* alt - section bg */
+  .ivory{background:var(--paper-2);}
+  .ivory-deep{background:var(--paper-3);}
 
-  .story{background:var(--ink);color:#ECE5D6;}
-  .story h2{color:#fff;}
-  .story .eyebrow{color:var(--gold-bright);}
-  .story p{color:#CFC8B9;font-size:1.1rem;}
-  .story-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:780px;margin:0 auto;text-align:center;}
+  /* vsl - editorial framing */
+  .vsl-wrap{max-width:880px;margin:50px auto 0;}
+  .vsl-frame{aspect-ratio:16/9;background:linear-gradient(135deg,var(--ink) 0%,#1F1812 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold-pale);position:relative;cursor:pointer;transition:transform .3s ease;border:1px solid var(--ink);}
+  .vsl-frame:hover{transform:scale(1.005);}
+  .vsl-frame::before,.vsl-frame::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold);}
+  .vsl-frame::before{top:14px;left:14px;border-right:none;border-bottom:none;}
+  .vsl-frame::after{bottom:14px;right:14px;border-left:none;border-top:none;}
+  .play{width:80px;height:80px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:background .3s ease;}
+  .vsl-frame:hover .play{background:rgba(184,152,99,.18);}
+  .play::after{content:"";border-left:22px solid var(--gold);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px;}
+  .vsl-label{font-family:'Fraunces',serif;font-style:italic;font-size:1.04rem;letter-spacing:.04em;}
 
-  .final{text-align:center;background:var(--cream-2);}
-  .final h2{max-width:22ch;margin:0 auto 16px;}
+  /* what is inside - editorial index */
+  .index{max-width:880px;margin:60px auto 0;}
+  .index-item{display:grid;grid-template-columns:60px 1fr;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--rule);}
+  .index-item:first-child{border-top:1px solid var(--rule);}
+  .index-num{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:300;color:var(--gold-deep);line-height:1;font-style:italic;}
+  .index-item h3{font-size:1.3rem;margin-bottom:8px;font-weight:500;color:var(--ink);}
+  .index-item p{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.65;}
 
-  .faq{max-width:780px;margin:34px auto 0;}
-  .q{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}
-  .q-head{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 24px;font-weight:600;font-size:1.05rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Fraunces',serif;}
-  .q-icon{flex-shrink:0;font-size:1.4rem;color:var(--gold);transition:transform .25s ease;font-weight:700;}
+  /* apply - editor's card */
+  .editor-card{max-width:620px;margin:60px auto 0;background:var(--paper);border:1px solid var(--rule);padding:60px 50px;text-align:center;position:relative;}
+  .editor-card::before,.editor-card::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold);}
+  .editor-card::before{top:18px;left:18px;border-right:none;border-bottom:none;}
+  .editor-card::after{bottom:18px;right:18px;border-left:none;border-top:none;}
+  .card-tag{display:inline-block;font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:22px;}
+  .card-headline{font-family:'Fraunces',serif;font-size:2rem;font-weight:400;color:var(--ink);line-height:1.18;margin-bottom:14px;}
+  .card-headline .it{font-style:italic;color:var(--gold-deep);font-weight:300;}
+  .card-body{color:var(--ink-2);font-size:1.02rem;line-height:1.65;margin:18px auto 30px;max-width:46ch;}
+  .editor-card .btn{width:auto;}
+  .card-fine{font-size:.84rem;color:var(--soft);font-style:italic;margin-top:22px;}
+
+  /* story - editor's letter */
+  .letter{background:var(--ink);color:var(--paper);padding:140px 0;}
+  .letter .wrap{max-width:880px;}
+  .letter .section-mark{color:var(--gold-pale);}
+  .letter .section-mark::before{background:var(--gold-pale);}
+  .letter h2{color:var(--paper);max-width:24ch;}
+  .letter h2 .it{color:var(--gold-pale);font-weight:300;}
+  .letter p{color:#CFC2A9;font-size:1.14rem;line-height:1.75;font-weight:400;}
+  .letter-sig{margin-top:40px;font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:var(--gold-pale);}
+
+  /* faq */
+  .faq{max-width:820px;margin:50px auto 0;}
+  .q{border-bottom:1px solid var(--rule);}
+  .q-head{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:28px 0;font-family:'Fraunces',serif;font-weight:500;font-size:1.18rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:24px;letter-spacing:-0.005em;}
+  .q-icon{flex-shrink:0;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--gold-deep);transition:transform .3s ease;font-weight:300;}
   .q.open .q-icon{transform:rotate(45deg);}
-  .q-body{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);}
-  .q-body p{padding:0 24px 20px;margin:0;}
+  .q-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .q-body p{padding:0 0 28px;margin:0;color:var(--ink-2);font-size:1.04rem;line-height:1.7;max-width:64ch;}
 
-  .disclaimer{background:var(--cream-2);padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .disclaimer p{margin:0 auto;max-width:780px;font-size:.86rem;color:var(--muted);text-align:center;font-style:italic;}
+  /* final cta */
+  .final{text-align:center;background:var(--paper-2);}
+  .final h2{max-width:22ch;margin:0 auto 24px;}
+  .final h2 .it{color:var(--gold-deep);font-weight:300;}
+  .final .lead{color:var(--ink-2);font-size:1.16rem;max-width:54ch;margin:0 auto 38px;}
 
-  footer{background:var(--ink);color:#B9B09F;padding:40px 0;}
-  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;}
-  .foot-nav{display:flex;gap:24px;flex-wrap:wrap;}
-  .foot-nav a{color:#B9B09F;font-size:.92rem;transition:color .2s ease;}
-  .foot-nav a:hover{color:#fff;}
-  .copy{font-size:.85rem;color:#8A8273;margin-top:8px;width:100%;}
+  /* disclaimer */
+  .disclaimer{background:var(--ink);padding:32px 0;border-top:1px solid var(--ink-2);}
+  .disclaimer p{margin:0 auto;max-width:780px;font-size:.82rem;color:#8A7E6A;text-align:center;font-style:italic;letter-spacing:.02em;font-family:'Fraunces',serif;font-weight:400;}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  /* footer - colophon */
+  footer{background:var(--ink);color:#9B8E78;padding:50px 0 40px;}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:30px;padding-bottom:30px;border-bottom:1px solid var(--ink-2);}
+  .foot-brand{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--paper);font-style:italic;font-weight:400;}
+  .foot-brand .star{color:var(--gold);font-style:normal;margin-right:6px;}
+  .foot-nav{display:flex;gap:30px;flex-wrap:wrap;}
+  .foot-nav a{color:#9B8E78;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:color .25s ease;}
+  .foot-nav a:hover{color:var(--gold-pale);}
+  .colophon{padding-top:24px;font-size:.76rem;color:#6A604F;letter-spacing:.04em;font-family:'Fraunces',serif;font-style:italic;font-weight:400;text-align:center;}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
   .reveal.show{opacity:1;transform:none;}
-  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.8rem;color:var(--rose-dark);margin-bottom:12px;}
-  .center{text-align:center;}
 
-  @media(max-width:860px){
-    h1{font-size:2.1rem;}.hero h1{font-size:2.2rem;}h2{font-size:1.6rem;}
-    .pillars{grid-template-columns:1fr;}
-    .pain-grid{grid-template-columns:1fr;}
-    section{padding:56px 0;}
+  @media(max-width:880px){
+    section{padding:80px 0;}
+    .wrap{padding:0 22px;}
+    .nav-inner{height:66px;}
+    .masthead{font-size:.66rem;letter-spacing:.22em;}
+    .masthead .sep{margin:0 8px;}
+    .masthead .it{display:none;}
+    .nav-cta{font-size:.7rem;padding:9px 16px;letter-spacing:.1em;}
+    .hero{padding:80px 0 90px;}
+    .hero h1{max-width:none;}
+    .hero-byline{flex-direction:column;align-items:flex-start;gap:8px;}
+    .pain-list{grid-template-columns:1fr;}
+    .pain:nth-child(odd){padding-right:0;border-right:none;}
+    .pain:nth-child(even){padding-left:0;}
+    .spread{grid-template-columns:1fr;gap:24px;padding:50px 0;}
+    .spread:first-of-type{padding-top:30px;}
+    .editor-card{padding:44px 28px;}
+    .letter{padding:80px 0;}
+    .foot-grid{flex-direction:column;align-items:flex-start;}
   }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
+<!-- MASTHEAD NAV -->
 <nav>
   <div class="wrap nav-inner">
-    <div class="wordmark"><span class="star">&#10022;</span>Daria Nazarova</div>
-    <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn btn-sm" target="_blank" rel="noopener">Apply For The Blueprint</a>
+    <div class="masthead">Daria Nazarova<span class="sep">·</span>Issue No. 01<span class="sep">·</span><span class="it">Dubai</span></div>
+    <a href="https://calendly.com/ag-copy/call-with-andrei" class="nav-cta" target="_blank" rel="noopener">Apply</a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- HERO - editorial cover -->
 <header class="hero">
   <div class="wrap">
-    <p class="kicker reveal">For aspiring UGC creators in Dubai &amp; MENA</p>
-    <h1 class="reveal">Land your first paid brand collab <span class="it">like a Dubai editor would.</span></h1>
-    <div class="hero-rule reveal"></div>
-    <p class="hero-sub reveal">The Dubai UGC Creator Blueprint: the positioning, the pitch pack, the rate sheet, and the delivery system I use as a working PIKE editor and UGC creator, packaged so a nano creator can land a real brand deal inside the next 30 days.</p>
-    <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn" target="_blank" rel="noopener">Apply For The Blueprint</a>
-    <p class="trust-line reveal">From Daria Nazarova. Editor-in-Chief at @dubai_pike (~69K). UGC creator whose work has run alongside Sephora, Elemis, Gemaee, and beauty brands across Dubai.</p>
+    <div class="hero-grid">
+      <div>
+        <div class="issue-tag reveal">For Aspiring UGC Creators · Dubai &amp; MENA</div>
+        <h1 class="reveal">Land your first paid brand collab <span class="gold it">like a Dubai editor would.</span></h1>
+        <p class="hero-sub reveal">The Dubai UGC Creator Blueprint. The positioning, the pitch pack, the rate sheet, and the delivery system <span class="lift">I use as a working PIKE editor and UGC creator,</span> packaged so a nano creator can land a real brand deal inside the next 30 days.</p>
+        <div class="hero-actions reveal">
+          <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn" target="_blank" rel="noopener">Apply For The Blueprint</a>
+          <a href="#method" class="btn btn-ghost">Read The Method</a>
+        </div>
+        <div class="hero-byline reveal">
+          <div>
+            <div class="byline-role">By</div>
+            <div class="byline-name">Daria Nazarova, Editor-in-Chief @dubai_pike</div>
+          </div>
+          <div>
+            <div class="byline-role">Issued</div>
+            <div class="byline-name">Dubai &amp; MENA, 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- CREDIBILITY BAR -->
-<div class="cred">
+<!-- CREDIBILITY STRIP -->
+<section class="cred" style="padding:54px 0;">
   <div class="wrap">
-    <div class="cred-label">Creators she has worked alongside</div>
+    <div class="cred-label">Creators She Has Worked Alongside</div>
     <div class="cred-grid">
-      <span>Sephora</span><span class="dot">&bull;</span>
-      <span>Elemis</span><span class="dot">&bull;</span>
-      <span>Pearlville Cosmetics</span><span class="dot">&bull;</span>
-      <span>Gemaee</span><span class="dot">&bull;</span>
+      <span>Sephora</span><span class="dot">◆</span>
+      <span>Elemis</span><span class="dot">◆</span>
+      <span>Pearlville Cosmetics</span><span class="dot">◆</span>
+      <span>Gemaee</span><span class="dot">◆</span>
       <span>S.E.Y. Active</span>
-    </div>
-  </div>
-</div>
-
-<!-- PROBLEM -->
-<section>
-  <div class="wrap">
-    <p class="eyebrow reveal">Real talk</p>
-    <h2 class="reveal">It is not your follower count. It is that you are pitching like a follower.</h2>
-    <p class="lead reveal">You post consistently. The grid looks beautiful. The bio says "DM for collab." And still, the inbox is quiet. Most "UGC creator coaching" online is written for the US influencer who already has 50K followers and a brand-deal pipeline. Dubai and MENA work differently.</p>
-    <div class="pain-grid">
-      <div class="pain reveal">You post for months and brands still do not DM, no matter how clean the grid looks.</div>
-      <div class="pain reveal">When a brand finally reaches out, you have no idea what to charge, so you guess low or get ghosted.</div>
-      <div class="pain reveal">You do not have a rate sheet, a deck, or a contract, so deliverables creep and clients do not come back.</div>
-      <div class="pain reveal">The Dubai brand market feels closed unless you "know someone" inside an agency or a media outlet.</div>
-      <div class="pain reveal">You cannot tell if you are a beauty creator, a lifestyle creator, or a Dubai creator, and the algorithm is confused too.</div>
-      <div class="pain reveal">You want a system, not another reel-trends carousel. A playbook built for the MENA market.</div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION -->
-<section class="alt">
+<!-- PULL QUOTE -->
+<section class="pullquote">
   <div class="wrap">
-    <p class="eyebrow reveal center">The method</p>
-    <h2 class="reveal center">The Dubai Creator Blueprint Method</h2>
-    <p class="lead reveal center" style="margin:14px auto 0;">Three pillars. Built for nano-tier MENA creators, not US influencer-coaches.</p>
-    <div class="pillars">
-      <div class="card reveal">
-        <div class="pill-num">1</div>
-        <h3>Position For Brands That Pay</h3>
-        <p>The niche, the bio, the grid, and the editorial register that make brands DM you first. The shift from "creator the algorithm likes" to "creator a brand manager bookmarks."</p>
+    <blockquote class="reveal">It is not your follower count. It is that you are pitching like a follower.</blockquote>
+    <cite>The opening line</cite>
+  </div>
+</section>
+
+<!-- PROBLEM - editorial body -->
+<section>
+  <div class="wrap narrow">
+    <div class="section-mark reveal">Real Talk</div>
+    <h2 class="reveal">A note for every nano creator <span class="it">still waiting for the first brand DM.</span></h2>
+    <p class="reveal" style="font-size:1.14rem;color:var(--ink-2);line-height:1.7;margin-top:24px;max-width:60ch;">You post consistently. The grid looks beautiful. The bio says "DM for collab." And still, the inbox is quiet. Most "UGC creator coaching" online is written for the US influencer who already has 50K followers and a brand-deal pipeline. Dubai and MENA work differently.</p>
+    <div class="pain-list">
+      <div class="pain reveal"><div class="pain-num">01.</div><div class="pain-text">You post for months and brands still do not DM, no matter how clean the grid looks.</div></div>
+      <div class="pain reveal"><div class="pain-num">02.</div><div class="pain-text">When a brand finally reaches out, you have no idea what to charge, so you guess low or get ghosted.</div></div>
+      <div class="pain reveal"><div class="pain-num">03.</div><div class="pain-text">You have no rate sheet, no deck, no contract, so deliverables creep and clients do not come back.</div></div>
+      <div class="pain reveal"><div class="pain-num">04.</div><div class="pain-text">The Dubai brand market feels closed unless you know someone inside an agency or a media outlet.</div></div>
+      <div class="pain reveal"><div class="pain-num">05.</div><div class="pain-text">You cannot tell if you are a beauty creator, a lifestyle creator, or a Dubai creator, and the algorithm is confused too.</div></div>
+      <div class="pain reveal"><div class="pain-num">06.</div><div class="pain-text">You want a system, not another reel-trends carousel. A playbook built for the MENA market.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD - editorial spreads -->
+<section class="ivory" id="method">
+  <div class="wrap">
+    <div class="section-mark center reveal">The Method</div>
+    <h2 class="reveal" style="text-align:center;max-width:24ch;margin:0 auto 28px;">The Dubai Creator Blueprint <span class="it">in three pillars.</span></h2>
+    <p class="reveal" style="text-align:center;color:var(--ink-2);font-size:1.12rem;max-width:54ch;margin:0 auto 40px;">Built for nano-tier MENA creators, not US influencer-coaches.</p>
+    <div class="narrow">
+      <div class="spread reveal">
+        <div class="spread-num">01<span class="slash">/</span><span class="small">i</span></div>
+        <div class="spread-body">
+          <div class="spread-tag">Position</div>
+          <h3>Position For Brands That Pay</h3>
+          <p>The niche, the bio, the grid, and the editorial register that make brands DM you first. The shift from "creator the algorithm likes" to "creator a brand manager bookmarks."</p>
+        </div>
       </div>
-      <div class="card reveal">
-        <div class="pill-num">2</div>
-        <h3>Pitch Like An Editor</h3>
-        <p>The cold pitch, the warm pitch, and the lightweight deck. Built from how I brief brands inside PIKE and how brands brief me as a creator. Brands pick the pitch that reads like a brief.</p>
+      <div class="spread reveal">
+        <div class="spread-num">02<span class="slash">/</span><span class="small">ii</span></div>
+        <div class="spread-body">
+          <div class="spread-tag">Pitch</div>
+          <h3>Pitch Like An Editor</h3>
+          <p>The cold pitch, the warm pitch, and the lightweight deck. Built from how I brief brands inside PIKE and how brands brief me as a creator. Brands pick the pitch that reads like a brief.</p>
+        </div>
       </div>
-      <div class="card reveal">
-        <div class="pill-num">3</div>
-        <h3>Price &amp; Deliver</h3>
-        <p>AED and USD rate tiers, deliverable bundles, usage-rights add-ons, contracts, and the post-delivery moves that turn one collab into a retainer client.</p>
+      <div class="spread reveal">
+        <div class="spread-num">03<span class="slash">/</span><span class="small">iii</span></div>
+        <div class="spread-body">
+          <div class="spread-tag">Price &amp; Deliver</div>
+          <h3>Price &amp; Deliver Like A Professional</h3>
+          <p>AED and USD rate tiers, deliverable bundles, usage-rights add-ons, contracts, and the post-delivery moves that turn one collab into a retainer client.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -218,65 +328,88 @@
 
 <!-- VSL -->
 <section>
-  <div class="wrap">
-    <h2 class="reveal center">Watch this first</h2>
-    <div class="vsl-box reveal">
-      <div class="play"></div>
-      <div class="vsl-label">Your walkthrough video goes here.</div>
+  <div class="wrap narrow" style="text-align:center;">
+    <div class="section-mark center reveal">Watch First</div>
+    <h2 class="reveal">A two-minute walkthrough <span class="it">of the Blueprint.</span></h2>
+    <div class="vsl-wrap reveal">
+      <div class="vsl-frame">
+        <div class="play"></div>
+        <div class="vsl-label">Your walkthrough video goes here</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- WHAT'S INSIDE -->
-<section class="alt">
+<!-- WHAT IS INSIDE - editorial index -->
+<section class="ivory">
   <div class="wrap">
-    <p class="eyebrow reveal center">What is inside</p>
-    <h2 class="reveal center">A playbook, not a course</h2>
-    <p class="lead reveal center" style="margin:14px auto 0;">Set it up in one weekend. Use the templates every time a brand DMs.</p>
-    <div class="stack">
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Positioning Workbook</h3><p>Niche, bio, grid audit, and the editorial-voice teach that gets brand managers to bookmark your page instead of scroll past it.</p></div></div>
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Pitch Pack</h3><p>Three cold-pitch templates, one warm-pitch template, and a lightweight pitch deck. Adapt in an evening, send next morning.</p></div></div>
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Rate Sheet Builder</h3><p>AED and USD tiers, deliverable bundles, usage-rights add-ons, and the language that makes the number feel obvious to a brand.</p></div></div>
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Contract &amp; Brief Templates</h3><p>Creator-side contract, brand brief intake form, and the delivery checklist. So nothing creeps, nothing gets lost, and the relationship survives the deliverable.</p></div></div>
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Repeat-Client Playbook</h3><p>The post-delivery follow-up, the retainer pitch, the upsell paths. Turn the first collab into the second, third, and a retainer.</p></div></div>
-      <div class="stack-item reveal"><div class="check">&#10003;</div><div><h3>The Walkthrough Video Series</h3><p>Short videos where I narrate each module so you have me in your ear while you set it up.</p></div></div>
+    <div class="section-mark center reveal">The Contents</div>
+    <h2 class="reveal" style="text-align:center;max-width:24ch;margin:0 auto 22px;">A playbook, <span class="it">not a course.</span></h2>
+    <p class="reveal" style="text-align:center;color:var(--ink-2);font-size:1.1rem;max-width:54ch;margin:0 auto;">Set it up in one weekend. Use the templates every time a brand DMs.</p>
+    <div class="index">
+      <div class="index-item reveal">
+        <div class="index-num">i.</div>
+        <div><h3>The Positioning Workbook</h3><p>Niche, bio, grid audit, and the editorial-voice teach that gets brand managers to bookmark your page instead of scroll past it.</p></div>
+      </div>
+      <div class="index-item reveal">
+        <div class="index-num">ii.</div>
+        <div><h3>The Pitch Pack</h3><p>Three cold-pitch templates, one warm-pitch template, and a lightweight pitch deck. Adapt in an evening, send next morning.</p></div>
+      </div>
+      <div class="index-item reveal">
+        <div class="index-num">iii.</div>
+        <div><h3>The Rate Sheet Builder</h3><p>AED and USD tiers, deliverable bundles, usage-rights add-ons, and the language that makes the number feel obvious to a brand.</p></div>
+      </div>
+      <div class="index-item reveal">
+        <div class="index-num">iv.</div>
+        <div><h3>The Contract &amp; Brief Templates</h3><p>Creator-side contract, brand brief intake form, and the delivery checklist. So nothing creeps, nothing gets lost, and the relationship survives the deliverable.</p></div>
+      </div>
+      <div class="index-item reveal">
+        <div class="index-num">v.</div>
+        <div><h3>The Repeat-Client Playbook</h3><p>The post-delivery follow-up, the retainer pitch, the upsell paths. Turn the first collab into the second, third, and a retainer.</p></div>
+      </div>
+      <div class="index-item reveal">
+        <div class="index-num">vi.</div>
+        <div><h3>The Walkthrough Video Series</h3><p>Short videos where I narrate each module so you have me in your ear while you set it up.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- APPLY -->
+<!-- APPLY - editor's card -->
 <section id="apply">
   <div class="wrap">
-    <h2 class="reveal center">Apply for the Blueprint</h2>
-    <div class="cta-card reveal">
-      <span class="tag">The Dubai UGC Creator Blueprint</span>
-      <div class="cta-headline">Starts in the lower four figures AED.</div>
-      <div class="cta-alt">Standalone Blueprint sits in the low-three-figure AED range. Blueprint + Coaching tier (4 office-hour calls with Daria over 8 weeks) sits in the lower four figures AED. Talk it through on a fit call.</div>
+    <div class="section-mark center reveal">Apply</div>
+    <h2 class="reveal" style="text-align:center;max-width:24ch;margin:0 auto 18px;">Apply for the Blueprint.</h2>
+    <div class="editor-card reveal">
+      <div class="card-tag">The Dubai UGC Creator Blueprint</div>
+      <div class="card-headline">Starts in the lower four figures <span class="it">AED.</span></div>
+      <p class="card-body">Standalone Blueprint sits in the low-three-figure AED range. Blueprint + Coaching tier (four office-hour calls with Daria over 8 weeks) sits in the lower four figures AED. Talk it through on a fit call, no pressure.</p>
       <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn" target="_blank" rel="noopener">Book A Fit Call</a>
-      <div class="guarantee">Built for aspiring UGC creators in Dubai and MENA. Education product. Individual results vary.</div>
+      <div class="card-fine">Built for aspiring UGC creators in Dubai and MENA. Education product. Individual results vary.</div>
     </div>
   </div>
 </section>
 
-<!-- STORY -->
-<section class="story">
-  <div class="wrap story-grid">
-    <p class="eyebrow reveal">Why I built this</p>
-    <h2 class="reveal">One suitcase. Dubai. A clean slate and an editorial voice.</h2>
-    <p class="reveal">I am Daria, Editor-in-Chief at @dubai_pike, part of the PIKE / Fresh Urban Media network. I moved to Dubai with one suitcase and no local network, started a creator page from zero, and built it into UGC work that has run alongside Sephora, Elemis, Gemaee, and a handful of MENA beauty brands I love.</p>
+<!-- STORY - editor's letter -->
+<section class="letter">
+  <div class="wrap">
+    <div class="section-mark reveal">Editor's Letter</div>
+    <h2 class="reveal">One suitcase. Dubai. <span class="it">A clean slate and an editorial voice.</span></h2>
+    <p class="reveal" style="margin-top:30px;">I am Daria, Editor-in-Chief at @dubai_pike, part of the PIKE / Fresh Urban Media network. I moved to Dubai with one suitcase and no local network, started a creator page from zero, and built it into UGC work that has run alongside Sephora, Elemis, Gemaee, and a handful of MENA beauty brands I love.</p>
     <p class="reveal">The thing that changed it was treating my own page like a small media outlet. Editorial voice. A clear niche. Pitches that read like a brief, not a beg. That is what I teach. That is what the Blueprint is.</p>
     <p class="reveal">I built it because nobody is teaching nano creators in Dubai and across MENA how to actually get into the brand-pool that is already paying creators here. So I packaged what I do.</p>
+    <div class="letter-sig reveal">Daria N.</div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section>
-  <div class="wrap">
-    <p class="eyebrow reveal center">Good questions</p>
-    <h2 class="reveal center">Before you apply</h2>
+  <div class="wrap narrow">
+    <div class="section-mark center reveal">Good Questions</div>
+    <h2 class="reveal" style="text-align:center;">Before <span class="it">you apply.</span></h2>
     <div class="faq">
       <div class="q"><button class="q-head">I have under 5K followers. Will any brand actually pay me?<span class="q-icon">+</span></button><div class="q-body"><p>The Blueprint is built for the nano tier on purpose. Brand managers in Dubai pay nano creators because the engagement is higher and the authenticity is real. The bottleneck is almost never the number. It is the pitch, the positioning, and the deliverable structure. That is what the Blueprint fixes.</p></div></div>
-      <div class="q"><button class="q-head">I am not Russian-speaking, not bilingual, not from Daria's background.<span class="q-icon">+</span></button><div class="q-body"><p>The method is country-agnostic across MENA. Dubai, Abu Dhabi, Riyadh, Doha, Manama, Amman - same playbook. Editorial English plus a clear niche works the same way for every nano creator targeting the regional brand market.</p></div></div>
+      <div class="q"><button class="q-head">I am not Russian-speaking, not bilingual, not from Daria's background.<span class="q-icon">+</span></button><div class="q-body"><p>The method is country-agnostic across MENA. Dubai, Abu Dhabi, Riyadh, Doha, Manama, Amman, same playbook. Editorial English plus a clear niche works the same way for every nano creator targeting the regional brand market.</p></div></div>
       <div class="q"><button class="q-head">I cannot afford a coaching program right now.<span class="q-icon">+</span></button><div class="q-body"><p>The standalone Blueprint sits in the low-three-figure AED range and is designed to pay for itself with the first paid collab. The Blueprint + Coaching tier is for creators who want me looking at their pitches directly. Both are scoped on the fit call.</p></div></div>
       <div class="q"><button class="q-head">I do not have a portfolio yet. Where do I even start?<span class="q-icon">+</span></button><div class="q-body"><p>The Positioning Workbook and Pitch Pack are the answer to that. The Blueprint is built so you can start from zero. The portfolio gets built through the first two or three pitches the Blueprint teaches you to send.</p></div></div>
       <div class="q"><button class="q-head">Is this a guarantee I will land a brand deal?<span class="q-icon">+</span></button><div class="q-body"><p>No, and I will not pretend otherwise. This is an education product and individual results vary based on niche, effort, and market timing. I am sharing the system I use as a working PIKE editor and creator. It is a tool, not a promise.</p></div></div>
@@ -288,9 +421,10 @@
 <!-- FINAL CTA -->
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">Stop pitching like a follower. Pitch like a Dubai editor.</h2>
-    <p class="lead reveal center" style="margin:0 auto 28px;">Apply for the Blueprint, set up your positioning this weekend, and send your first editor-grade pitch next week.</p>
-    <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn" target="_blank" rel="noopener">Apply For The Blueprint</a>
+    <div class="section-mark center reveal">In Closing</div>
+    <h2 class="reveal">Stop pitching like a follower. <span class="it">Pitch like a Dubai editor.</span></h2>
+    <p class="lead reveal">Apply for the Blueprint, set up your positioning this weekend, and send your first editor-grade pitch next week.</p>
+    <a href="https://calendly.com/ag-copy/call-with-andrei" class="btn reveal" target="_blank" rel="noopener">Apply For The Blueprint</a>
   </div>
 </section>
 
@@ -301,18 +435,20 @@
   </div>
 </div>
 
-<!-- FOOTER -->
+<!-- COLOPHON FOOTER -->
 <footer>
-  <div class="wrap foot-inner">
-    <div class="wordmark" style="color:#fff;"><span style="color:var(--gold);">&#10022;</span> Daria Nazarova</div>
-    <div class="foot-nav">
-      <a href="https://www.instagram.com/msdariia/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.instagram.com/dubai_pike/" target="_blank" rel="noopener">@dubai_pike</a>
-      <a href="https://www.linkedin.com/in/dariianazarova/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.youtube.com/@DariiaNazarova" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:Dariia.nazarova.via@gmail.com">Contact</a>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><span class="star">✦</span> Daria Nazarova</div>
+      <div class="foot-nav">
+        <a href="https://www.instagram.com/msdariia/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/dubai_pike/" target="_blank" rel="noopener">@dubai_pike</a>
+        <a href="https://www.linkedin.com/in/dariianazarova/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@DariiaNazarova" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:Dariia.nazarova.via@gmail.com">Contact</a>
+      </div>
     </div>
-    <div class="copy">&copy; 2026 Daria Nazarova. All rights reserved.</div>
+    <div class="colophon">Issue No. 01 · The Dubai UGC Creator Blueprint · © 2026 Daria Nazarova. All rights reserved.</div>
   </div>
 </footer>
 
