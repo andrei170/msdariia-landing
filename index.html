@@ -187,6 +187,36 @@
   .foot-nav{display:flex;gap:30px;flex-wrap:wrap;}
   .foot-nav a{color:#9B8E78;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:color .25s ease;}
   .foot-nav a:hover{color:var(--gold-pale);}
+
+  /* scroll progress */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold));z-index:200;transition:width .1s linear;}
+
+  /* opt-in - free starter guide */
+  .optin{background:var(--ink);color:var(--paper);}
+  .optin .wrap{text-align:center;}
+  .optin .section-mark{color:var(--gold-pale);justify-content:center;}
+  .optin .section-mark::before,.optin .section-mark::after{background:var(--gold-pale);}
+  .optin h2{color:var(--paper);max-width:22ch;margin:0 auto 18px;}
+  .optin h2 .it{color:var(--gold-pale);font-weight:300;}
+  .optin p.sub{color:#CFC2AE;max-width:52ch;margin:0 auto 34px;font-size:1.1rem;}
+  .optin-form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .optin-form input{flex:1;min-width:240px;background:transparent;border:1px solid var(--soft);color:var(--paper);font-family:'Inter',sans-serif;font-size:.95rem;padding:16px 20px;letter-spacing:.02em;}
+  .optin-form input::placeholder{color:var(--soft);}
+  .optin-form input:focus{outline:none;border-color:var(--gold);}
+  .optin-form .btn{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+  .optin-form .btn:hover{background:var(--paper);border-color:var(--paper);}
+  .optin-note{margin-top:18px;font-size:.82rem;color:var(--soft);font-style:italic;}
+  .optin-done{display:none;font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:var(--gold-pale);margin-top:8px;}
+
+  /* sticky mobile cta */
+  .sticky-cta{display:none;}
+  @media(max-width:860px){
+    body{padding-bottom:76px;}
+    .optin-form input{min-width:0;width:100%;}
+    .optin-form .btn{width:100%;}
+    .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(21,17,13,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--gold-deep);padding:12px 16px;}
+    .sticky-cta a{display:block;width:100%;text-align:center;background:var(--gold);color:var(--ink);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;padding:15px;}
+  }
   .colophon{padding-top:24px;font-size:.76rem;color:#6A604F;letter-spacing:.04em;font-family:'Fraunces',serif;font-style:italic;font-weight:400;text-align:center;}
 
   /* reveal animation */
@@ -216,6 +246,8 @@
 </style>
 </head>
 <body>
+
+<div class="progress" id="progress"></div>
 
 <!-- MASTHEAD NAV -->
 <nav>
@@ -375,6 +407,22 @@
   </div>
 </section>
 
+<!-- OPT-IN - free starter guide -->
+<section class="optin">
+  <div class="wrap">
+    <div class="section-mark center reveal">Free First Step</div>
+    <h2 class="reveal">Not ready to apply? <span class="it">Start with the free guide.</span></h2>
+    <p class="sub reveal">Get the Blueprint Starter Guide: the one-page "pitch like an editor, not a follower" reframe, plus the first pitch template, sent straight to your inbox.</p>
+    <form class="optin-form reveal" id="optin-form">
+      <input type="email" name="email" placeholder="Your email address" required aria-label="Your email address">
+      <button type="submit" class="btn">Send Me The Guide</button>
+    </form>
+    <p class="optin-done" id="optin-done">You are on the list. Check your inbox.</p>
+    <p class="optin-note reveal">No spam. The free guide first, then the Blueprint when you are ready.</p>
+  </div>
+</section>
+<!-- NOTE FOR ANDREI: connect #optin-form to your email tool (Stan / ConvertKit / Beehiiv) to capture the address, auto-send the Starter Guide, and trigger the 5-email nurture. It currently shows a client-side confirmation only. -->
+
 <!-- APPLY - editor's card -->
 <section id="apply">
   <div class="wrap">
@@ -435,6 +483,9 @@
   </div>
 </div>
 
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta"><a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" rel="noopener">Apply For The Blueprint</a></div>
+
 <!-- COLOPHON FOOTER -->
 <footer>
   <div class="wrap">
@@ -470,6 +521,12 @@
       if(!isOpen){ q.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
     });
   });
+</script>
+<script>
+  var prog=document.getElementById('progress');
+  if(prog){window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+  var of=document.getElementById('optin-form');
+  if(of){of.addEventListener('submit',function(e){e.preventDefault();of.style.display='none';var d=document.getElementById('optin-done');if(d)d.style.display='block';});}
 </script>
 <script>(function(){function fix(im){if(im.complete&&im.naturalWidth===0){im.style.display='none';}im.addEventListener('error',function(){this.style.display='none';});}document.querySelectorAll('img').forEach(fix);})();</script>
 </body>
